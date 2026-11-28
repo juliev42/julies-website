@@ -2,6 +2,8 @@ export interface ContentImage {
   src: string;
   alt: string;
   caption?: string;
+  width?: number;
+  height?: number;
 }
 
 export interface SiteLink {
@@ -114,5 +116,10 @@ export const about: AboutContent = {
     "I studied computer science and biomedical engineering at MIT and have since worked across medical AI, longevity therapeutics, and rare disease research. I also lead Longevity Global's New York City chapter and co-organize the AI × Longevity Summit.",
     "Beyond science, I love writing, dancing, making music with other people, and learning about things far outside my field. I'm drawn to curious people, ambitious ideas, and the possibility that the future could be much better than we imagine.",
   ],
-  // Set portrait to { src: "/images/julie.jpg", alt: "Julie Vaughn" } when supplied.
+  portrait: {
+    src: "/assets/BioPunk%202nd%20Headshot-105.JPG",
+    alt: "Julie Vaughn",
+    width: 720,
+    height: 900,
+  },
 };

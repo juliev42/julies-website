@@ -1,5 +1,5 @@
 import { type Page, escape, icon, textLink } from "./html.js";
-import { about, elsewhere, external, featuredEssay, site } from "../content/site.js";
+import { about, type ContentImage, elsewhere, external, featuredEssay, site } from "../content/site.js";
 import { type Project, projects } from "../content/projects.js";
 import { academic, awards, communities, earlierProjects, presentations, publications } from "../content/research.js";
 
@@ -109,10 +109,10 @@ export function workPage(): Page {
   };
 }
 
-type Media = { src: string; alt: string; caption?: string };
-function figure(media: Media) {
+function figure(media: ContentImage, loading: "eager" | "lazy" = "lazy") {
+  const dimensions = media.width && media.height ? ` width="${media.width}" height="${media.height}"` : "";
   return `<figure>
-    <img src="${escape(media.src)}" alt="${escape(media.alt)}" loading="lazy" decoding="async">
+    <img src="${escape(media.src)}" alt="${escape(media.alt)}"${dimensions} loading="${loading}" decoding="async">
     ${media.caption ? `<figcaption>${escape(media.caption)}</figcaption>` : ""}
   </figure>`;
 }
@@ -131,7 +131,7 @@ export function projectPage(project: Project): Page {
       ${mast(project.title, project.summary, metadata, `<div class="page-action">${textLink("All work", "/work")}</div>`)}
       <div class="ruled-section project-body content-section">
         ${sections.map(([title, copy]) => copy ? `<section class="editorial-split project-detail"><h2>${title}</h2><p>${escape(copy)}</p></section>` : "").join("")}
-        ${project.media?.length ? `<section class="project-detail"><h2>Supporting material</h2><div class="media-grid">${project.media.map(figure).join("")}</div></section>` : ""}
+        ${project.media?.length ? `<section class="project-detail"><h2>Supporting material</h2><div class="media-grid">${project.media.map((media) => figure(media)).join("")}</div></section>` : ""}
         ${related.length ? `<section class="editorial-split project-detail"><h2>Related publications</h2>${listed(related)}</section>` : ""}
         ${project.links?.length ? `<section class="editorial-split project-detail"><h2>More about the project</h2>${listed(project.links.map(({ label, href }) => ({ title: label, href })))}</section>` : ""}
       </div>
@@ -197,8 +197,8 @@ export function aboutPage(): Page {
     body: `<article class="about-page wrap">
       ${mast("About me", lead)}
       <div class="about-content${about.portrait ? " with-portrait" : ""}">
+        ${about.portrait ? figure(about.portrait, "eager") : ""}
         <div class="prose">${paragraphs.map((copy) => `<p>${escape(copy)}</p>`).join("\n          ")}</div>
-        ${about.portrait ? figure(about.portrait) : ""}
       </div>
     </article>`,
   };

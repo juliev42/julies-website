@@ -305,10 +305,12 @@ figcaption { margin-top: .4rem; color: var(--secondary); font-size: .92rem; }
 
 .about-page .page-mast { padding-bottom: 1.4rem; }
 .about-content { padding-bottom: clamp(3rem, 6vw, 5.5rem); }
-.about-content .prose { font-size: clamp(1.05rem, 1.65vw, 1.2rem); }
+.about-content .prose { grid-area: prose; font-size: clamp(1.05rem, 1.65vw, 1.2rem); }
+.about-content figure { grid-area: portrait; }
 .about-content.with-portrait {
   display: grid;
   grid-template-columns: minmax(0, var(--measure)) minmax(0, 27%);
+  grid-template-areas: "prose portrait";
   align-items: start;
   gap: clamp(1.1rem, 4.5vw, 4rem);
 }
@@ -354,7 +356,7 @@ figcaption { margin-top: .4rem; color: var(--secondary); font-size: .92rem; }
   .site-footer { display: block; padding-block: 1.4rem 2rem; }
   .footer-label { display: inline-block; padding: 0; border: 0; margin-bottom: .45rem; }
   .site-footer .contacts { gap: .25rem 1rem; }
-  .about-content.with-portrait { grid-template-columns: minmax(0, 1fr); }
+  .about-content.with-portrait { grid-template-columns: minmax(0, 1fr); grid-template-areas: "portrait" "prose"; }
   .about-content figure { max-width: 14rem; }
   .writing-row-image { width: 4.7rem; height: 3.5rem; }
 }
