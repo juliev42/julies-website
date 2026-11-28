@@ -1,7 +1,7 @@
 import { type Page, escape, icon, textLink } from "./html.js";
 import { about, elsewhere, external, featuredEssay, site } from "../content/site.js";
 import { type Project, projects } from "../content/projects.js";
-import { academic, awards, earlierProjects, presentations, publications } from "../content/research.js";
+import { academic, awards, communities, earlierProjects, presentations, publications } from "../content/research.js";
 
 function projectIndex() {
   return `<ul class="project-index" role="list">
@@ -92,7 +92,7 @@ function listed(items: readonly ListedItem[]) {
 }
 
 export function workPage(): Page {
-  const description = "Selected projects, research publications, talks, and awards by Julie Vaughn.";
+  const description = "Selected projects, research, talks, and community work by Julie Vaughn.";
   return {
     pathname: "/work", title: "Work", description,
     body: `<div class="wrap">
@@ -100,6 +100,7 @@ export function workPage(): Page {
       <section class="ruled-section content-section"><h2>Selected projects</h2>${projectIndex()}</section>
       <section class="ruled-section content-section editorial-split"><h2>Research &amp;<br> publications</h2>${listed(publications)}</section>
       <section class="ruled-section content-section editorial-split"><h2>Talks &amp; posters</h2>${listed(presentations)}</section>
+      <section class="ruled-section content-section editorial-split" id="communities"><h2>Communities</h2>${listed(communities)}</section>
       <section class="ruled-section content-section editorial-split"><h2>Academic work</h2>${listed(academic)}</section>
       <section class="ruled-section content-section editorial-split"><h2>Earlier projects</h2>${listed(earlierProjects)}</section>
       <section class="ruled-section content-section editorial-split" id="awards"><h2>Honors &amp; awards</h2>${listed(awards)}</section>
@@ -190,18 +191,16 @@ export function elsewherePage(): Page {
 }
 
 export function aboutPage(): Page {
+  const [lead, ...paragraphs] = about.paragraphs;
   return {
-    pathname: "/about", title: "About", description: about.intro,
-    body: `<div class="wrap">
-      <div class="about-top">
-        ${mast("About me", about.intro)}
-        ${about.portrait ? figure(about.portrait) : '<div class="portrait-placeholder"><span class="eyebrow">Portrait forthcoming</span></div>'}
+    pathname: "/about", title: "About", description: lead,
+    body: `<article class="about-page wrap">
+      ${mast("About me", lead)}
+      <div class="about-content${about.portrait ? " with-portrait" : ""}">
+        <div class="prose">${paragraphs.map((copy) => `<p>${escape(copy)}</p>`).join("\n          ")}</div>
+        ${about.portrait ? figure(about.portrait) : ""}
       </div>
-      ${about.sections.map(({ title, paragraphs }) => `
-        <section class="ruled-section content-section editorial-split">
-          <h2>${escape(title)}</h2><div class="prose">${paragraphs.map((copy) => `<p>${escape(copy)}</p>`).join("")}</div>
-        </section>`).join("")}
-    </div>`,
+    </article>`,
   };
 }
 

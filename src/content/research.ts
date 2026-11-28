@@ -80,6 +80,19 @@ export const presentations: ResearchItem[] = [
   },
 ];
 
+export const communities: ResearchItem[] = [
+  {
+    title: "Norn Group",
+    detail: "Member of Longevity Nexus, a community of researchers, founders, and builders working to advance longevity science.",
+    href: "https://norn.group/people",
+  },
+  {
+    title: "Longevity Global",
+    detail: "New York City chapter director and AI × Longevity Summit co-organizer. Previously co-directed the Boston chapter.",
+    href: "/work/longevity-global",
+  },
+];
+
 export const academic: ResearchItem[] = [
   {
     title: "Introduction to Machine Learning",

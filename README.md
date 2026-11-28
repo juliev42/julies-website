@@ -20,7 +20,7 @@ For Vercel, import this repository with the root directory set to the repository
 | Homepage introduction, wordmark, featured essay, and contact links | [src/content/site.ts](src/content/site.ts) |
 | About text and portrait, Elsewhere notes and categories | [src/content/site.ts](src/content/site.ts) |
 | Project rows and project detail pages | [src/content/projects.ts](src/content/projects.ts) |
-| Publications, talks, academic work, earlier projects, and awards | [src/content/research.ts](src/content/research.ts) |
+| Publications, talks, communities, academic work, earlier projects, and awards | [src/content/research.ts](src/content/research.ts) |
 | Newsletter feed URL and settings | [src/content/writing.ts](src/content/writing.ts) |
 | Optional native essays | [src/content/writing/](src/content/writing/) |
 | Typography, colors, breakpoints, and spacing | [public/assets/site.css](public/assets/site.css) |
@@ -31,4 +31,4 @@ The Writing page requests `/api/writing` on the same origin. The Worker refreshe
 
 The simulation coefficients and grid dimensions are in [resilienceSimulation.ts](src/lib/resilienceSimulation.ts). Adjust strand count, curve shape, blue and gold colors, and maximum pixel ratio in [resilienceRenderer.ts](src/lib/resilienceRenderer.ts). Pointer strength and animation lifecycle are in [hero.ts](src/client/hero.ts).
 
-Replace [julie-vaughn-cv.pdf](public/assets/julie-vaughn-cv.pdf) to update the CV. The email is displayed as obfuscated text. The About page has a replaceable portrait placeholder.
+Replace [julie-vaughn-cv.pdf](public/assets/julie-vaughn-cv.pdf) to update the CV. The email is displayed as obfuscated text. Set `about.portrait` in [site.ts](src/content/site.ts) to display a portrait on About.

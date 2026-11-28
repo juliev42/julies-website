@@ -35,8 +35,7 @@ interface ElsewhereCategory {
 }
 
 interface AboutContent {
-  intro: string;
-  sections: { title: string; paragraphs: string[] }[];
+  paragraphs: [string, ...string[]];
   portrait?: ContentImage;
 }
 
@@ -108,34 +107,12 @@ export const elsewhere: { intro: string; categories: ElsewhereCategory[] } = {
 };
 
 export const about: AboutContent = {
-  intro: "I’m Julie Vaughn. I work across AI and biology, with a focus on how we can use what we learn about living systems to help people live longer, healthier lives.",
-  sections: [
-    {
-      title: "What I’m building",
-      paragraphs: [
-        "I’m the founder of Vyona, where I’m exploring how AI and biology can help us better understand menstrual health. I’m interested in what the biology of tissue repair can teach us about regeneration.",
-        "I direct Longevity Global’s New York City chapter and co-organize the AI × Longevity Summit. I previously co-directed the Boston chapter.",
-      ],
-    },
-    {
-      title: "How I got here",
-      paragraphs: [
-        "At MIT I earned a B.S. and an M.Eng. in electrical engineering and computer science, with an undergraduate minor in biomedical engineering. In the Szolovits Lab at CSAIL, I studied clinical language, pain and prescribing patterns, and fairness in medical AI.",
-        "At Loyal I helped simulate clinical trials for canine longevity therapeutics. At Geneial I built language model tools to structure patient-reported data and worked on an AI co-scientist framework for rare disease registries.",
-      ],
-    },
-    {
-      title: "What draws me to this work",
-      paragraphs: [
-        "I’m interested in making healthcare AI useful in practice, improving health outcomes for underrepresented groups, and making preventive medicine more personal.",
-      ],
-    },
-    {
-      title: "Away from work",
-      paragraphs: [
-        "Outside work, I like writing, making things, dancing, and making music with other people, from jam sessions to singing with Gaia Music Collective. I also enjoy teaching and meeting people who are curious about different things.",
-      ],
-    },
+  paragraphs: [
+    "I believe the highest purpose of technology is to improve human health and happiness.",
+    "I'm particularly interested in how artificial intelligence can expand our understanding of living systems and transform our ability to prevent, treat, and ultimately reverse disease. I hope to contribute to a future in which we have considerably more healthy years to spend doing the things we love with the people we love.",
+    "I'm currently building Vyona, where we're exploring menstrual biology as a window into human health, tissue repair, and regeneration.",
+    "I studied computer science and biomedical engineering at MIT and have since worked across medical AI, longevity therapeutics, and rare disease research. I also lead Longevity Global's New York City chapter and co-organize the AI × Longevity Summit.",
+    "Beyond science, I love writing, dancing, making music with other people, and learning about things far outside my field. I'm drawn to curious people, ambitious ideas, and the possibility that the future could be much better than we imagine.",
   ],
   // Set portrait to { src: "/images/julie.jpg", alt: "Julie Vaughn" } when supplied.
 };
