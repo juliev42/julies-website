@@ -1,0 +1,20 @@
+{
+  "name": "julies-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/build.mjs",
+    "dev": "npm run build && node scripts/preview.mjs",
+    "preview": "node scripts/preview.mjs",
+    "lint": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "marked": "16.4.2",
+    "typescript": "5.9.3"
+  }
+}
