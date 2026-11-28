@@ -74,7 +74,7 @@ await writeFile(`${client}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${new
 
 // A Sites Worker can serve the build itself. Other Worker hosts can use their native ASSETS binding.
 const types = {
-  ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
+  ".svg": "image/svg+xml", ".ico": "image/vnd.microsoft.icon", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
   ".webp": "image/webp", ".gif": "image/gif", ".avif": "image/avif", ".pdf": "application/pdf",
   ".woff2": "font/woff2", ".html": "text/html", ".css": "text/css",
   ".js": "text/javascript", ".xml": "application/xml", ".txt": "text/plain",

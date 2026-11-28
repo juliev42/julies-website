@@ -82,7 +82,7 @@ function archiveResponse(posts: SubstackPost[], maxAge: number, isHead: boolean)
   });
 }
 
-async function writingArchive(request: Request, context?: WorkerContext): Promise<Response> {
+export async function writingArchive(request: Request, context?: WorkerContext): Promise<Response> {
   const isHead = request.method === "HEAD";
   if (!isHead && request.method !== "GET") {
     return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
@@ -98,9 +98,14 @@ async function writingArchive(request: Request, context?: WorkerContext): Promis
   if (fresh) return archiveResponse(archive.posts, 300, isHead);
 
   if (archive) {
-    if (!pendingRefresh && Date.now() >= retryAfter) {
-      const update = requestRefresh(cache, key);
-      context?.waitUntil(update);
+    if (Date.now() >= retryAfter) {
+      if (context) {
+        if (!pendingRefresh) context.waitUntil(requestRefresh(cache, key));
+      } else {
+        // Hosts without a background context can stop execution as soon as the response returns.
+        const updated = await requestRefresh(cache, key);
+        if (updated) return archiveResponse(updated.posts, 300, isHead);
+      }
     }
     return archiveResponse(archive.posts, 60, isHead);
   }

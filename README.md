@@ -11,7 +11,9 @@ npm run lint
 npm test
 ```
 
-`npm run dev` builds the site and starts the local server on port 4173. Run it again after editing, or run `npm run build` and `npm run preview` separately. The build writes static assets and prerendered pages to `dist/client` and a Worker entry point to `dist/server/index.js`. Deploy the Worker to retain the live newsletter archive. The static files on their own include the featured essay and the direct link to the newsletter.
+`npm run dev` builds the site and starts the local server on port 4173. Run it again after editing, or run `npm run build` and `npm run preview` separately. The build writes static assets and prerendered pages to `dist/client` and a Worker entry point to `dist/server/index.js`.
+
+For Vercel, import this repository with the root directory set to the repository root. The checked-in [vercel.json](vercel.json) selects the Other preset, runs `npm run build`, and serves `dist/client`. Create a deployment from the commit with that file. Vercel deploys [api/writing.ts](api/writing.ts) as the newsletter endpoint. For Worker hosting, use `dist/server/index.js` for both pages and the endpoint.
 
 | To edit | File |
 | --- | --- |

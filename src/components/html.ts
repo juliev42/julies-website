@@ -72,7 +72,10 @@ export function layout(page: Page) {
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Julie Vaughn, with blue and gold filaments on a cream background">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/vnd.microsoft.icon" sizes="16x16 32x32 48x48" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/jv-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/jv-mark.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/baskervville.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   ${page.scripts?.map((script) => `<script type="module" src="/assets/client/${escape(script)}.js"></script>`).join("\n  ") ?? ""}
