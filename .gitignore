@@ -3,4 +3,5 @@ node_modules/
 dist/
 .wrangler/
 .vercel/
+private/elsewhere/
 .DS_Store

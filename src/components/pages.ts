@@ -1,5 +1,6 @@
 import { type Page, escape, icon, textLink } from "./html.js";
-import { about, type ContentImage, elsewhere, external, featuredEssay, site } from "../content/site.js";
+import { about, type ContentImage, external, featuredEssay, site } from "../content/site.js";
+import { journal, journalImageRoot, personalLinks, personalPhotos, privateImageRoot, type PersonalPhoto } from "../content/elsewhere.js";
 import { type Project, projects } from "../content/projects.js";
 import { academic, awards, communities, earlierProjects, presentations, publications } from "../content/research.js";
 
@@ -29,11 +30,6 @@ function featured() {
   </article>`;
 }
 
-function categoryPath(category: (typeof elsewhere.categories)[number]) {
-  const section = category.intro || category.notes?.length ? `#${category.slug}` : "";
-  return `/elsewhere${section}`;
-}
-
 export function homePage(): Page {
   const { titleLead, titleEmphasis, intro, current } = site.hero;
   return {
@@ -45,8 +41,8 @@ export function homePage(): Page {
       <div class="hero-inner wrap">
         <div class="hero-copy">
           <h1 id="hero-title">${escape(titleLead)} <em>${escape(titleEmphasis)}</em></h1>
-          <p class="hero-intro">${escape(intro)}</p>
-          <p class="hero-current">${escape(current)}</p>
+          <p class="hero-intro"><strong>${escape(intro)}</strong></p>
+          <p class="hero-current">${escape(current.before)} <a href="${escape(current.link.href)}">${escape(current.link.label)}</a>${escape(current.after)}</p>
           ${textLink("More about me", "/about")}
         </div>
       </div>
@@ -63,9 +59,8 @@ export function homePage(): Page {
       <section class="elsewhere-feature ruled-section editorial-split" aria-labelledby="elsewhere-heading">
         <h2 id="elsewhere-heading"><a class="heading-link" href="/elsewhere">Elsewhere</a></h2>
         <div class="elsewhere-copy">
-          <p>${escape(elsewhere.intro)}</p>
-          <ul class="chips" role="list">${elsewhere.categories.filter((category) => category.intro || category.notes?.length).map((category) => `
-            <li><a class="eyebrow" href="${escape(categoryPath(category))}">${escape(category.label)}</a></li>`).join("")}</ul>
+          <p>${escape(journal.teaser)}</p>
+          ${textLink("Explore the journal", "/elsewhere")}
         </div>
       </section>
     </div>`,
@@ -96,15 +91,16 @@ export function workPage(): Page {
   return {
     pathname: "/work", title: "Work", description,
     body: `<div class="wrap">
-      ${mast("Work", site.workIntro)}
+      ${mast("Work", site.workIntro, undefined, `<div class="page-action">${textLink("View CV (PDF)", external.cv)}</div>`)}
       <section class="ruled-section content-section"><h2>Selected projects</h2>${projectIndex()}</section>
-      <section class="ruled-section content-section editorial-split"><h2>Research &amp;<br> publications</h2>${listed(publications)}</section>
-      <section class="ruled-section content-section editorial-split"><h2>Talks &amp; posters</h2>${listed(presentations)}</section>
-      <section class="ruled-section content-section editorial-split" id="communities"><h2>Communities</h2>${listed(communities)}</section>
-      <section class="ruled-section content-section editorial-split"><h2>Academic work</h2>${listed(academic)}</section>
-      <section class="ruled-section content-section editorial-split"><h2>Earlier projects</h2>${listed(earlierProjects)}</section>
-      <section class="ruled-section content-section editorial-split" id="awards"><h2>Honors &amp; awards</h2>${listed(awards)}</section>
-      <section class="ruled-section content-section editorial-split"><h2>CV</h2>${textLink("View CV (PDF)", external.cv)}</section>
+      <div class="work-archive">
+        <section class="ruled-section content-section editorial-split"><h2>Research &amp; publications</h2>${listed(publications)}</section>
+        <section class="ruled-section content-section editorial-split"><h2>Talks &amp; posters</h2>${listed(presentations)}</section>
+        <section class="ruled-section content-section editorial-split" id="communities"><h2>Communities</h2>${listed(communities)}</section>
+        <section class="ruled-section content-section editorial-split"><h2>Academic work</h2>${listed(academic)}</section>
+        <section class="ruled-section content-section editorial-split"><h2>Earlier projects</h2>${listed(earlierProjects)}</section>
+        <section class="ruled-section content-section editorial-split" id="awards"><h2>Honors &amp; awards</h2>${listed(awards)}</section>
+      </div>
     </div>`,
   };
 }
@@ -120,17 +116,20 @@ function figure(media: ContentImage, loading: "eager" | "lazy" = "lazy") {
 export function projectPage(project: Project): Page {
   const metadata = [project.role, project.period].filter(Boolean).join(" · ");
   const related = publications.filter(({ slug }) => project.publications?.includes(slug));
-  const sections = [
+  const sections = project.sections ?? [
     ["The problem", project.problem],
     ["My contribution", project.contribution],
     ["Outcomes and learnings", project.outcomes],
-  ];
+  ].flatMap(([title, copy]) => title && copy ? [{ title, paragraphs: [copy] }] : []);
   return {
     pathname: `/work/${project.slug}`, title: project.title, description: project.summary,
     body: `<article class="wrap">
       ${mast(project.title, project.summary, metadata, `<div class="page-action">${textLink("All work", "/work")}</div>`)}
       <div class="ruled-section project-body content-section">
-        ${sections.map(([title, copy]) => copy ? `<section class="editorial-split project-detail"><h2>${title}</h2><p>${escape(copy)}</p></section>` : "").join("")}
+        ${sections.map(({ title, paragraphs }) => `<section class="editorial-split project-detail">
+          <h2>${escape(title)}</h2>
+          <div class="prose">${paragraphs.map((paragraph) => `<p>${escape(paragraph)}</p>`).join("")}</div>
+        </section>`).join("")}
         ${project.media?.length ? `<section class="project-detail"><h2>Supporting material</h2><div class="media-grid">${project.media.map((media) => figure(media)).join("")}</div></section>` : ""}
         ${related.length ? `<section class="editorial-split project-detail"><h2>Related publications</h2>${listed(related)}</section>` : ""}
         ${project.links?.length ? `<section class="editorial-split project-detail"><h2>More about the project</h2>${listed(project.links.map(({ label, href }) => ({ title: label, href })))}</section>` : ""}
@@ -146,14 +145,16 @@ export function writingPage(native: NativePost[] = []): Page {
     pathname: "/writing", title: "Writing", description: site.writingIntro, scripts: ["writing"],
     body: `<div class="wrap">
       ${mast("Writing", site.writingIntro, undefined, `<div class="page-action">${textLink("Subscribe on Substack", external.subscribe)}</div>`, "Field notes")}
-      <section class="ruled-section content-section editorial-split"><h2>Featured</h2>${featured()}</section>
+      <section class="ruled-section content-section editorial-split">
+        <h2>On Substack</h2>
+        <div class="writing-selection">
+          ${featured()}
+          <ul id="substack-posts" class="writing-list" role="list" aria-label="More essays on Substack" hidden></ul>
+        </div>
+      </section>
       ${native.length ? `<section class="ruled-section content-section editorial-split"><h2>Essays</h2>${listed(native.map((post) => ({
         title: post.title, detail: post.summary, href: `/writing/${post.slug}`,
       })))}</section>` : ""}
-      <section id="substack-archive" class="ruled-section content-section editorial-split" hidden aria-labelledby="substack-archive-heading">
-        <h2 id="substack-archive-heading">From the newsletter</h2>
-        <ul id="substack-posts" class="writing-list" role="list"></ul>
-      </section>
       <div class="content-section writing-archive-link">${textLink("Browse the Substack archive", external.newsletter + "/archive")}</div>
     </div>`,
   };
@@ -169,24 +170,54 @@ export function nativePage(post: NativePost): Page {
   };
 }
 
-export function elsewherePage(): Page {
+function journalPhoto(photo: PersonalPhoto) {
+  const root = photo.published ? journalImageRoot : privateImageRoot;
+  const source = escape(root + photo.src);
+  const dimensions = photo.width && photo.height ? ` width="${photo.width}" height="${photo.height}"` : "";
+  const sizes = photo.featured ? "(max-width: 680px) 91vw, 80vw" : "(max-width: 680px) 91vw, 33vw";
+  const srcset = photo.published && photo.smaller && photo.width
+    ? ` srcset="${escape(root + photo.smaller.src)} ${photo.smaller.width}w, ${source} ${photo.width}w" sizes="${sizes}"` : "";
+  const caption = [photo.caption, photo.year].filter(Boolean).join(" · ");
+  const loading = photo.collection === "table" && photo.featured ? "eager" : "lazy";
+  return `<figure class="journal-photo${photo.featured ? " is-featured" : ""}">
+    <a class="journal-photo-link" href="${source}"><img src="${source}" alt="${escape(photo.alt)}"${dimensions}${srcset} loading="${loading}" decoding="async"></a>
+    ${caption || !photo.published ? `<figcaption>${escape(caption)}${photo.published ? "" : ' <span class="eyebrow journal-private-label">Private</span>'}</figcaption>` : ""}
+  </figure>`;
+}
+
+function personalLink({ title, href }: { title: string; href: string }) {
+  return `<a href="${escape(href)}">${escape(title)}</a>`;
+}
+
+export function elsewherePage(draftPhotos?: ReadonlySet<string>): Page {
+  const photos = personalPhotos.filter((photo) => photo.published || draftPhotos?.has(photo.src));
+  const chapters = journal.chapters.map((chapter) => ({
+    ...chapter,
+    photos: photos.filter(({ collection }) => collection === chapter.collection)
+      .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || a.order - b.order),
+  })).filter((chapter) => chapter.photos.length);
+
   return {
-    pathname: "/elsewhere", title: "Elsewhere", description: elsewhere.intro,
-    body: `<div class="wrap">
-      ${mast("Elsewhere", elsewhere.intro)}
-      ${elsewhere.categories.map(({ slug, label, intro, notes }) => intro || notes?.length ? `
-        <section class="ruled-section content-section editorial-split" id="${escape(slug)}">
-          <h2>${escape(label)}</h2>
-          <div class="prose">
-            ${intro ? `<p>${escape(intro)}</p>` : ""}
-            ${notes?.map((note) => `<article class="elsewhere-note">
-              <h3>${note.href ? `<a href="${escape(note.href)}">${escape(note.title)}</a>` : escape(note.title)}</h3>
-              ${note.body ? `<p>${escape(note.body)}</p>` : ""}
-              ${note.image ? figure(note.image) : ""}
-            </article>`).join("") ?? ""}
-          </div>
-        </section>` : "").join("")}
-    </div>`,
+    pathname: "/elsewhere", title: "Elsewhere", description: journal.intro,
+    noindex: draftPhotos !== undefined, stylesheets: ["/assets/elsewhere.css"],
+    body: `<article class="journal wrap">
+      ${mast("Elsewhere", journal.intro)}
+      ${draftPhotos ? '<p class="journal-preview-note" role="status">Local preview. Photos marked Private are excluded from the public site.</p>' : ""}
+      <nav aria-label="Journal chapters" class="journal-index">
+        ${chapters.map(({ id, title }) => `<a class="eyebrow" href="#${escape(id)}">${escape(title)}</a>`).join("")}
+        ${personalLinks.length ? '<a class="eyebrow" href="#personal-links">Things I like</a>' : ""}
+      </nav>
+      ${chapters.map(({ id, collection, title, intro, link, photos }) => `
+        <section class="ruled-section journal-chapter journal-chapter--${collection}" id="${escape(id)}">
+          <header class="journal-chapter-copy">
+            <h2>${escape(title)}</h2>
+            <p>${escape(intro)}</p>
+            ${link ? `<p>${personalLink(link)}</p>` : ""}
+          </header>
+          <div class="journal-photos">${photos.map(journalPhoto).join("")}</div>
+        </section>`).join("")}
+      ${personalLinks.length ? `<section class="ruled-section content-section editorial-split" id="personal-links"><h2>Things I like</h2>${listed(personalLinks.map(({ title, href, comment }) => ({ title, href, detail: comment })))}</section>` : ""}
+    </article>`,
   };
 }
 
@@ -198,7 +229,9 @@ export function aboutPage(): Page {
       ${mast("About me", lead)}
       <div class="about-content${about.portrait ? " with-portrait" : ""}">
         ${about.portrait ? figure(about.portrait, "eager") : ""}
-        <div class="prose">${paragraphs.map((copy) => `<p>${escape(copy)}</p>`).join("\n          ")}</div>
+        <div class="prose">${paragraphs.map((copy) => `<p>${escape(copy)}</p>`).join("\n          ")}
+          <p>${textLink("Explore Elsewhere", "/elsewhere")}</p>
+        </div>
       </div>
     </article>`,
   };

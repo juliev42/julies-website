@@ -43,13 +43,14 @@ export type Page = {
   description: string;
   body: string;
   scripts?: string[];
+  stylesheets?: string[];
   noindex?: boolean;
   type?: "article" | "website";
 };
 
 export function layout(page: Page) {
   const home = page.pathname === "/";
-  const title = home ? `${site.name} — AI & Biology` : `${page.title} · ${site.name}`;
+  const title = home ? `${site.name} · AI & Biology` : `${page.title} · ${site.name}`;
   const canonical = new URL(page.pathname, site.url).href;
   const image = new URL("/assets/social.jpg", site.url).href;
   const description = escape(page.description);
@@ -78,6 +79,7 @@ export function layout(page: Page) {
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/baskervville.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  ${page.stylesheets?.map((href) => `<link rel="stylesheet" href="${escape(href)}">`).join("\n  ") ?? ""}
   ${page.scripts?.map((script) => `<script type="module" src="/assets/client/${escape(script)}.js"></script>`).join("\n  ") ?? ""}
 </head>
 <body${home ? ' class="home"' : ""}>

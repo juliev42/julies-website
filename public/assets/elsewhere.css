@@ -1,0 +1,68 @@
+.journal .page-mast { padding-bottom: clamp(1rem, 3.3vw, 2.75rem); }
+.journal .page-deck { line-height: 1.42; }
+.journal-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.6rem;
+  margin-bottom: clamp(1.8rem, 4vw, 3.5rem);
+}
+.journal-index a { padding-block: .4rem; text-decoration-color: var(--line); }
+.journal-preview-note {
+  margin-bottom: 1rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  color: var(--secondary);
+}
+
+.journal-chapter {
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+  scroll-margin-top: 1.25rem;
+  display: grid;
+  gap: clamp(1.45rem, 3.5vw, 3.4rem);
+  align-items: start;
+}
+.journal-chapter--table {
+  grid-template-columns: minmax(10rem, 24%) minmax(0, 1fr);
+  grid-template-areas: "copy photos";
+}
+.journal-chapter--stage {
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 25%);
+  grid-template-areas: "photos copy";
+}
+.journal-chapter--trails { grid-template-areas: "copy" "photos"; }
+.journal-chapter-copy { grid-area: copy; }
+.journal-chapter-copy h2 { max-width: 18ch; }
+.journal-chapter-copy p {
+  max-width: 32rem;
+  margin-top: .7rem;
+  color: var(--secondary);
+  font-size: clamp(1.02rem, 1.6vw, 1.16rem);
+}
+.journal-chapter-copy a { color: var(--ink); }
+
+.journal-photos {
+  grid-area: photos;
+  display: grid;
+  align-items: start;
+  gap: clamp(1.35rem, 3vw, 2.75rem);
+}
+.journal-chapter--trails .journal-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.journal-chapter--trails .is-featured { grid-column: 1 / -1; }
+.journal-chapter--trails .journal-photo:nth-child(3) { margin-top: 2.1rem; }
+.journal-chapter--trails .journal-photo:nth-child(4) { margin-top: 4.2rem; }
+.journal-photo { min-width: 0; scroll-margin-top: 1.25rem; }
+.journal-photo-link { display: block; }
+.journal-photo img { width: 100%; height: auto; background: #f1e5d3; }
+.journal-chapter--table .is-featured img { aspect-ratio: 1; object-fit: cover; }
+.journal-photo figcaption { margin-top: .6rem; }
+.journal-private-label { margin-left: .45rem; color: var(--gold); }
+
+@media (max-width: 680px) {
+  .journal-chapter { grid-template-columns: minmax(0, 1fr); }
+  .journal-chapter--table, .journal-chapter--stage { grid-template-areas: "copy" "photos"; }
+  .journal-chapter--table .is-featured img { aspect-ratio: 4 / 5; }
+  .journal-chapter--trails .journal-photos { grid-template-columns: minmax(0, 1fr); }
+  .journal-chapter--trails .journal-photo:nth-child(n) { margin-top: 0; }
+  .journal-chapter--trails .journal-photo:not(.is-featured) { width: 88%; }
+  .journal-chapter--trails .journal-photo:nth-child(3) { justify-self: end; }
+}

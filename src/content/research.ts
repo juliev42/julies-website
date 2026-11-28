@@ -18,7 +18,7 @@ export const publications: Publication[] = [
   {
     slug: "genoma",
     title: "An Agentic Approach to Phenotype Mapping from Rare Disease Surveys",
-    detail: "Co-first author with Jipeng Di · Proceedings of Machine Learning Research, 2026 · Best Applied Paper, ML4H 2025",
+    detail: "Co-first author with Jipeng Di · Proceedings of Machine Learning Research, 2026",
     href: "https://proceedings.mlr.press/v297/di26a.html",
   },
   {

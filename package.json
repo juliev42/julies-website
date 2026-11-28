@@ -10,6 +10,7 @@
     "build": "tsc && node scripts/build.mjs",
     "dev": "npm run build && node scripts/preview.mjs",
     "preview": "node scripts/preview.mjs",
+    "preview:private-elsewhere": "npm run build && node scripts/preview.mjs --private-elsewhere",
     "lint": "tsc --noEmit && tsc --noEmit -p api/tsconfig.json",
     "test": "npm run build && node --test tests/*.test.mjs"
   },

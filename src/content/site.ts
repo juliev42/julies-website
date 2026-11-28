@@ -22,20 +22,6 @@ export interface Essay {
   image?: ContentImage;
 }
 
-interface ElsewhereNote {
-  title: string;
-  body?: string;
-  href?: string;
-  image?: ContentImage;
-}
-
-interface ElsewhereCategory {
-  slug: string;
-  label: string;
-  intro?: string;
-  notes?: ElsewhereNote[];
-}
-
 interface AboutContent {
   paragraphs: [string, ...string[]];
   portrait?: ContentImage;
@@ -52,10 +38,14 @@ export const site = {
   workIntro: "Projects and research across AI, biology, and healthcare.",
   writingIntro: "Field notes on AI, biology, and what it takes to help people live healthier lives.",
   hero: {
-    titleLead: "Hi, I’m",
+    titleLead: "Hi, I'm",
     titleEmphasis: "Julie.",
-    intro: "I work at the intersection of AI and biology, trying to understand living systems and help people live longer, healthier lives.",
-    current: "Currently building Vyona, an AI and biology company focused on menstrual health and regenerative biology.",
+    intro: "What becomes possible for human health when intelligence is abundant?",
+    current: {
+      before: "My background is in AI for medicine, from clinical NLP to longevity drug development. Now I'm exploring what increasingly capable AI could unlock in biology, starting with",
+      link: { label: "Vyona", href: "https://vyona.bio" },
+      after: ".",
+    },
   },
 };
 
@@ -82,39 +72,15 @@ export const featuredEssay: Essay = {
   summary: "Eight conferences, two scientific worlds, and reflections on the distance between AI breakthroughs and everyday healthcare.",
 };
 
-export const elsewhere: { intro: string; categories: ElsewhereCategory[] } = {
-  intro: "A few things I’m into outside of work: dance, food, travel, and miscellaneous links from around the internet.",
-  categories: [
-    { slug: "dance", label: "Dance", intro: "I love dancing and singing." },
-    { slug: "food", label: "Food", intro: "Food, dinners, and bringing people together around a table." },
-    { slug: "travel", label: "Travel", intro: "I enjoy getting out to explore and learn something new." },
-    {
-      slug: "arts",
-      label: "Arts",
-      intro: "I like writing, making things, and playing music. I love a good jam session, especially when everyone gets to join in.",
-      notes: [
-        {
-          title: "Gaia Music Collective",
-          href: "https://gaiamusiccollective.com/",
-          body: "A community for making music together, with circle singing and one-day choirs.",
-        },
-        {
-          title: "An archive of things I’ve made",
-          href: "https://juliesprojects.weebly.com/hardware-projects.html",
-          body: "A collection of earlier hardware projects and prototypes.",
-        },
-      ],
-    },
-  ],
-};
-
 export const about: AboutContent = {
   paragraphs: [
     "I believe the highest purpose of technology is to improve human health and happiness.",
-    "I'm particularly interested in how artificial intelligence can expand our understanding of living systems and transform our ability to prevent, treat, and ultimately reverse disease. I hope to contribute to a future in which we have considerably more healthy years to spend doing the things we love with the people we love.",
-    "I'm currently building Vyona, where we're exploring menstrual biology as a window into human health, tissue repair, and regeneration.",
-    "I studied computer science and biomedical engineering at MIT and have since worked across medical AI, longevity therapeutics, and rare disease research. I also lead Longevity Global's New York City chapter and co-organize the AI × Longevity Summit.",
-    "Beyond science, I love writing, dancing, making music with other people, and learning about things far outside my field. I'm drawn to curious people, ambitious ideas, and the possibility that the future could be much better than we imagine.",
+    "Growing up, I saw in my own family both what medicine could make possible and how hard it could be to find answers and get the right care. Those experiences are a big part of why I want to improve healthcare for people whose needs are often overlooked.",
+    "At MIT, I studied computer science and biomedical engineering and earned a B.S. and M.Eng. in EECS. I used natural language processing to study pain and opioid prescribing in electronic health records, and I explored how bias in the data can shape the medical AI tools we build from it.",
+    "Over time, I got more interested in what medicine can do before someone gets sick. At Loyal, I simulated clinical trials for canine longevity therapeutics and got to see what it takes to test whether an intervention improves health over time. For me, the point of longevity is having more years in good health to do the things we love with the people we love.",
+    "Today I’m building Vyona, where we use AI to study neglected problems in women’s health, starting with menstrual biology and tissue repair. I’m also interested in what this research might teach us about regeneration and healthy aging.",
+    "I lead Longevity Global’s New York City chapter and co-organize the AI × Longevity Summit. I’m a member of Norn’s Longevity Nexus, where I learn from others working on aging and healthspan.",
+    "Outside work, I love writing, making music and singing with other people, dancing, hiking, and cooking for friends. A long dinner is one of my favorite ways to bring people together.",
   ],
   portrait: {
     src: "/assets/BioPunk%202nd%20Headshot-105.JPG",

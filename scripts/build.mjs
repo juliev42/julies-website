@@ -1,16 +1,45 @@
 import { createHash } from "node:crypto";
-import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
-import { basename, dirname, extname } from "node:path";
+import { cp, lstat, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
 import { marked } from "marked";
 import { layout, escape } from "../.build/components/html.js";
 import {
   aboutPage, elsewherePage, homePage, nativePage, notFound, projectPage, workPage, writingPage,
 } from "../.build/components/pages.js";
 import { projects } from "../.build/content/projects.js";
+import { journalImageRoot, personalPhotos } from "../.build/content/elsewhere.js";
 import { site } from "../.build/content/site.js";
 
 const client = "dist/client";
 const server = "dist/server";
+
+async function copyPublicAssets() {
+  const publicRoot = resolve("public");
+  const journalDirectory = journalImageRoot.slice(1);
+  const approved = new Set();
+  const journalNames = new Set();
+  for (const photo of personalPhotos) {
+    journalNames.add(photo.sourceName.toLowerCase());
+    for (const name of [photo.src, photo.smaller?.src].filter(Boolean)) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/.test(name)) throw new Error(`Invalid journal photo filename: ${name}`);
+      journalNames.add(basename(name, ".webp"));
+      if (!photo.published) continue;
+      const path = journalDirectory + name;
+      const metadata = await lstat(join(publicRoot, path)).catch(() => undefined);
+      if (!metadata?.isFile()) throw new Error(`Published journal photo is missing: public/${path}`);
+      approved.add(path);
+    }
+  }
+  await cp(publicRoot, client, {
+    recursive: true,
+    filter(source) {
+      const path = relative(publicRoot, resolve(source)).split(sep).join("/");
+      if (path.startsWith(journalDirectory)) return approved.has(path);
+      const stem = basename(path, extname(path)).toLowerCase();
+      return !journalNames.has(stem);
+    },
+  });
+}
 
 async function readNativeWriting() {
   const directory = "src/content/writing";
@@ -44,7 +73,7 @@ const pages = [
 
 await rm("dist", { recursive: true, force: true });
 await mkdir(client, { recursive: true });
-await cp("public", client, { recursive: true });
+await copyPublicAssets();
 for (const [source, destination] of [
   ["client", `${client}/assets/client`],
   ["lib/resilienceSimulation.js", `${client}/assets/lib/resilienceSimulation.js`],

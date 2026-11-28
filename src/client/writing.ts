@@ -4,6 +4,8 @@ const shortDate = new Intl.DateTimeFormat("en", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
 });
 
+const editorialPunctuation = (text: string) => text.replace(/\s*\u2014\s*/g, " – ");
+
 function makeRow(post: SubstackPost, url: string): HTMLLIElement {
   const row = document.createElement("li");
   row.className = "writing-row";
@@ -27,13 +29,13 @@ function makeRow(post: SubstackPost, url: string): HTMLLIElement {
   const heading = document.createElement("h3");
   const link = document.createElement("a");
   link.href = url;
-  link.textContent = post.title;
+  link.textContent = editorialPunctuation(post.title);
   heading.append(link);
   copy.append(heading);
 
   if (post.excerpt) {
     const description = document.createElement("p");
-    description.textContent = post.excerpt;
+    description.textContent = editorialPunctuation(post.excerpt);
     copy.append(description);
   }
 
@@ -53,9 +55,8 @@ function makeRow(post: SubstackPost, url: string): HTMLLIElement {
 }
 
 async function showNewsletterArchive(): Promise<void> {
-  const archive = document.getElementById("substack-archive");
   const list = document.getElementById("substack-posts");
-  if (!archive || !list) return;
+  if (!list) return;
 
   try {
     const response = await fetch("/api/writing", { signal: AbortSignal.timeout(6_000) });
@@ -76,7 +77,7 @@ async function showNewsletterArchive(): Promise<void> {
     }
     if (rows.childElementCount) {
       list.append(rows);
-      archive.hidden = false;
+      list.hidden = false;
     }
   } catch {
     // The featured essay and subscription link remain usable during an outage.
