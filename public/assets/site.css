@@ -230,11 +230,8 @@ img { display: block; max-width: 100%; height: auto; }
 .slash { color: var(--gold); font-style: italic; padding-inline: .05em; }
 .writing-feature em { letter-spacing: -.06em; }
 
-.featured {
-  padding: .15rem 0 .35rem clamp(1.4rem, 4.3vw, 3.6rem);
-  border-left: 1px solid var(--line);
-}
-
+.featured { padding: .15rem 0 .35rem; }
+.featured + .featured { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line-light); }
 .featured .eyebrow:not(.text-link) { color: var(--gold); }
 .featured h3 { margin-top: .38rem; font-size: clamp(1.55rem, 2.65vw, 2.4rem); }
 .featured h3 a { text-decoration: none; }
@@ -288,7 +285,6 @@ img { display: block; max-width: 100%; height: auto; }
 .work-archive .detail-list li + li { margin-top: .68rem; padding-top: .68rem; }
 .work-archive .detail-list p { margin-top: .15rem; line-height: 1.35; }
 .writing-selection { padding-left: clamp(1.4rem, 4.3vw, 3.6rem); border-left: 1px solid var(--line); }
-.writing-selection .featured { padding: .15rem 0 .35rem; border-left: 0; }
 .writing-selection .writing-list { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line-light); }
 .writing-row { display: flex; align-items: start; gap: .85rem; }
 .writing-row-copy { flex: 1; min-width: 0; }
@@ -347,7 +343,6 @@ figcaption { margin-top: .4rem; color: var(--secondary); font-size: .92rem; }
   .project-description .eyebrow { margin-top: .18rem; }
   .editorial-split { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
   .editorial-split > h2 br { display: none; }
-  .featured { border-left: none; padding: 0; }
   .writing-selection { border-left: none; padding-left: 0; }
   .elsewhere-copy { padding: 0; }
 

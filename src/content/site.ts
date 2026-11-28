@@ -72,12 +72,20 @@ export const links: Contact[] = [
   { label: "CV", href: external.cv, icon: "cv" },
 ];
 
-export const featuredEssay: Essay = {
-  title: "My 2025 AI x Longevity Conferences Wrapped",
-  href: newsletter + "/p/my-2025-ai-x-longevity-conferences",
-  date: "2026-01-15",
-  summary: "Eight conferences, two scientific worlds, and reflections on the distance between AI breakthroughs and everyday healthcare.",
-};
+export const featuredEssays: [Essay, ...Essay[]] = [
+  {
+    title: "What to build when intelligence is abundant",
+    href: newsletter + "/p/what-to-build-when-intelligence-is",
+    date: "2026-11-28",
+    summary: "On scientific discovery, historical neglect, and building for intelligence that doesn't exist yet.",
+  },
+  {
+    title: "My 2025 AI x Longevity Conferences Wrapped",
+    href: newsletter + "/p/my-2025-ai-x-longevity-conferences",
+    date: "2026-01-15",
+    summary: "Eight conferences, two scientific worlds, and reflections on the distance between AI breakthroughs and everyday healthcare.",
+  },
+];
 
 export const about: AboutContent = {
   paragraphs: [

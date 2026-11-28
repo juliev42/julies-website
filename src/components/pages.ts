@@ -1,5 +1,5 @@
 import { type Page, escape, icon, textLink } from "./html.js";
-import { about, type ContentImage, external, featuredEssay, site } from "../content/site.js";
+import { about, type ContentImage, type Essay, external, featuredEssays, site } from "../content/site.js";
 import { journal, journalImageRoot, personalLinks, personalPhotos, privateImageRoot, type PersonalPhoto } from "../content/elsewhere.js";
 import { type Project, projects } from "../content/projects.js";
 import { academic, awards, communities, earlierProjects, presentations, publications } from "../content/research.js";
@@ -21,8 +21,7 @@ function formatMonth(date: string) {
     .format(new Date(date));
 }
 
-function featured() {
-  const { date, href, summary, title } = featuredEssay;
+function featured({ date, href, summary, title }: Essay) {
   return `<article class="featured">
     <p class="eyebrow">Featured essay${date ? ` <span aria-hidden="true">·</span> <time datetime="${escape(date)}">${formatMonth(date)}</time>` : ""}</p>
     <h3><a href="${escape(href)}" data-writing-url="${escape(href)}">${escape(title)}</a></h3>
@@ -55,7 +54,7 @@ export function homePage(): Page {
       </section>
       <section class="writing-feature ruled-section editorial-split" aria-labelledby="writing-heading">
         <h2 id="writing-heading"><a class="heading-link" href="/writing">Writing <span class="slash" aria-hidden="true">/</span><br> <em>Field notes</em></a></h2>
-        ${featured()}
+        <div class="writing-selection">${featured(featuredEssays[0])}</div>
       </section>
       <section class="elsewhere-feature ruled-section editorial-split" aria-labelledby="elsewhere-heading">
         <h2 id="elsewhere-heading"><a class="heading-link" href="/elsewhere">Elsewhere</a></h2>
@@ -142,7 +141,7 @@ export function projectPage(project: Project): Page {
 export type NativePost = { slug: string; title: string; date: string; summary: string; html: string };
 
 export function writingPage(native: NativePost[] = [], archive: SubstackPost[] = []): Page {
-  const seen = new Set([canonicalPostUrl(featuredEssay.href)]);
+  const seen = new Set(featuredEssays.map(({ href }) => canonicalPostUrl(href)));
   const rows = archive.flatMap((post) => {
     const display = displaySubstackPost(post);
     if (!display || seen.has(display.url)) return [];
@@ -163,7 +162,7 @@ export function writingPage(native: NativePost[] = [], archive: SubstackPost[] =
       <section class="ruled-section content-section editorial-split">
         <h2>On Substack</h2>
         <div class="writing-selection">
-          ${featured()}
+          ${featuredEssays.map(featured).join("")}
           <ul id="substack-posts" class="writing-list" role="list" aria-label="More essays on Substack"${rows.length ? "" : " hidden"}>${rows.join("")}</ul>
         </div>
       </section>
