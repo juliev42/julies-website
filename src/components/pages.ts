@@ -3,6 +3,7 @@ import { about, type ContentImage, external, featuredEssay, site } from "../cont
 import { journal, journalImageRoot, personalLinks, personalPhotos, privateImageRoot, type PersonalPhoto } from "../content/elsewhere.js";
 import { type Project, projects } from "../content/projects.js";
 import { academic, awards, communities, earlierProjects, presentations, publications } from "../content/research.js";
+import { canonicalPostUrl, displaySubstackPost, type SubstackPost } from "../lib/substack.js";
 
 function projectIndex() {
   return `<ul class="project-index" role="list">
@@ -140,7 +141,21 @@ export function projectPage(project: Project): Page {
 
 export type NativePost = { slug: string; title: string; date: string; summary: string; html: string };
 
-export function writingPage(native: NativePost[] = []): Page {
+export function writingPage(native: NativePost[] = [], archive: SubstackPost[] = []): Page {
+  const seen = new Set([canonicalPostUrl(featuredEssay.href)]);
+  const rows = archive.flatMap((post) => {
+    const display = displaySubstackPost(post);
+    if (!display || seen.has(display.url)) return [];
+    seen.add(display.url);
+    return `<li class="writing-row">
+      <div class="writing-row-copy">
+        ${display.date && display.dateLabel ? `<p class="eyebrow"><time datetime="${escape(display.date)}">${escape(display.dateLabel)}</time></p>` : ""}
+        <h3><a href="${escape(display.url)}">${escape(display.title)}</a></h3>
+        ${display.excerpt ? `<p>${escape(display.excerpt)}</p>` : ""}
+      </div>
+      ${display.image ? `<img class="writing-row-image" src="${escape(display.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}
+    </li>`;
+  });
   return {
     pathname: "/writing", title: "Writing", description: site.writingIntro, scripts: ["writing"],
     body: `<div class="wrap">
@@ -149,7 +164,7 @@ export function writingPage(native: NativePost[] = []): Page {
         <h2>On Substack</h2>
         <div class="writing-selection">
           ${featured()}
-          <ul id="substack-posts" class="writing-list" role="list" aria-label="More essays on Substack" hidden></ul>
+          <ul id="substack-posts" class="writing-list" role="list" aria-label="More essays on Substack"${rows.length ? "" : " hidden"}>${rows.join("")}</ul>
         </div>
       </section>
       ${native.length ? `<section class="ruled-section content-section editorial-split"><h2>Essays</h2>${listed(native.map((post) => ({

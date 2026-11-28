@@ -1,3 +1,5 @@
+import { longevityGlobal } from "./site.js";
+
 export interface ResearchItem {
   title: string;
   detail: string;
@@ -88,7 +90,7 @@ export const communities: ResearchItem[] = [
   },
   {
     title: "Longevity Global",
-    detail: "New York City chapter co-director since 2025 and AI × Longevity Summit co-organizer. Co-directed the Boston chapter in 2024.",
+    detail: `${longevityGlobal.role} since ${longevityGlobal.nycSince} and AI × Longevity Summit co-organizer. Co-directed the Boston chapter in ${longevityGlobal.bostonYear}.`,
     href: "/work/longevity-global",
   },
 ];

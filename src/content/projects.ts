@@ -1,4 +1,4 @@
-import { external, type ContentImage, type SiteLink } from "./site.js";
+import { external, longevityGlobal, type ContentImage, type SiteLink } from "./site.js";
 import { ashgPosters } from "./research.js";
 
 export interface Project {
@@ -126,14 +126,14 @@ export const projects: Project[] = [
   {
     slug: "longevity-global",
     title: "Longevity Global",
-    role: "NYC Chapter Co-Director",
-    period: "2025–present",
-    summary: "Co-directed the Boston chapter in 2024. I now co-direct the New York City chapter and co-organize the AI × Longevity Summit.",
+    role: longevityGlobal.role,
+    period: `${longevityGlobal.nycSince}–present`,
+    summary: `Co-directed the Boston chapter in ${longevityGlobal.bostonYear}. I now co-direct the New York City chapter and co-organize the AI × Longevity Summit.`,
     sections: [
       {
         title: "From Boston to New York",
         paragraphs: [
-          "I co-directed the Boston chapter in 2024 and have co-directed the New York City chapter since 2025. We organize research talks and gatherings for people who approach aging from different angles, including researchers, clinicians, founders, and investors. These are places to compare what people are seeing in the lab, in clinics, and in the organizations trying to connect the two.",
+          `I co-directed the Boston chapter in ${longevityGlobal.bostonYear} and have co-directed the New York City chapter since ${longevityGlobal.nycSince}. We organize research talks and gatherings for people who approach aging from different angles, including researchers, clinicians, founders, and investors. These are places to compare what people are seeing in the lab, in clinics, and in the organizations trying to connect the two.`,
         ],
       },
       {

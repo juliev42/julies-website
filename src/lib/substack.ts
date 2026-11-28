@@ -76,6 +76,26 @@ export function canonicalPostUrl(value: string): string | undefined {
   return url.href;
 }
 
+const shortDate = new Intl.DateTimeFormat("en", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+});
+
+export function displaySubstackPost(post: SubstackPost) {
+  const url = canonicalPostUrl(post.url);
+  if (!url) return;
+  const time = Date.parse(post.publishedAt ?? "");
+  const date = Number.isFinite(time) ? new Date(time) : undefined;
+  const typography = (text: string) => text.replace(/\s*\u2014\s*/g, " – ");
+  return {
+    url,
+    title: typography(post.title),
+    excerpt: typography(post.excerpt),
+    date: date?.toISOString(),
+    dateLabel: date && shortDate.format(date),
+    image: post.image && httpsUrl(post.image)?.href,
+  };
+}
+
 function imageUrl(tag: string, rawAttributes: string): string | undefined {
   if (tag !== "enclosure" && tag !== "media:thumbnail" && tag !== "media:content") return;
 

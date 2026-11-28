@@ -1,45 +1,36 @@
-import { canonicalPostUrl, type SubstackPost } from "../lib/substack.js";
+import { canonicalPostUrl, displaySubstackPost, type SubstackPost } from "../lib/substack.js";
 
-const shortDate = new Intl.DateTimeFormat("en", {
-  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
-});
-
-const editorialPunctuation = (text: string) => text.replace(/\s*\u2014\s*/g, " – ");
-
-function makeRow(post: SubstackPost, url: string): HTMLLIElement {
+function makeRow(post: NonNullable<ReturnType<typeof displaySubstackPost>>): HTMLLIElement {
   const row = document.createElement("li");
   row.className = "writing-row";
   const copy = document.createElement("div");
   copy.className = "writing-row-copy";
   row.append(copy);
 
-  if (post.publishedAt) {
-    const publishedAt = new Date(post.publishedAt);
-    if (!Number.isNaN(publishedAt.getTime())) {
-      const metadata = document.createElement("p");
-      metadata.className = "eyebrow";
-      const time = document.createElement("time");
-      time.dateTime = publishedAt.toISOString();
-      time.textContent = shortDate.format(publishedAt);
-      metadata.append(time);
-      copy.append(metadata);
-    }
+  if (post.date && post.dateLabel) {
+    const metadata = document.createElement("p");
+    metadata.className = "eyebrow";
+    const time = document.createElement("time");
+    time.dateTime = post.date;
+    time.textContent = post.dateLabel;
+    metadata.append(time);
+    copy.append(metadata);
   }
 
   const heading = document.createElement("h3");
   const link = document.createElement("a");
-  link.href = url;
-  link.textContent = editorialPunctuation(post.title);
+  link.href = post.url;
+  link.textContent = post.title;
   heading.append(link);
   copy.append(heading);
 
   if (post.excerpt) {
     const description = document.createElement("p");
-    description.textContent = editorialPunctuation(post.excerpt);
+    description.textContent = post.excerpt;
     copy.append(description);
   }
 
-  if (post.image?.startsWith("https://")) {
+  if (post.image) {
     const image = document.createElement("img");
     image.className = "writing-row-image";
     image.src = post.image;
@@ -70,17 +61,17 @@ async function showNewsletterArchive(): Promise<void> {
     }
     const rows = document.createDocumentFragment();
     for (const post of posts) {
-      const url = canonicalPostUrl(post.url);
-      if (!url || seen.has(url)) continue;
-      rows.append(makeRow(post, url));
-      seen.add(url);
+      const display = displaySubstackPost(post);
+      if (!display || seen.has(display.url)) continue;
+      rows.append(makeRow(display));
+      seen.add(display.url);
     }
     if (rows.childElementCount) {
-      list.append(rows);
+      list.replaceChildren(rows);
       list.hidden = false;
     }
   } catch {
-    // The featured essay and subscription link remain usable during an outage.
+    // The statically rendered selection remains usable during an outage.
   }
 }
 

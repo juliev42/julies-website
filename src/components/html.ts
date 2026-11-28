@@ -1,4 +1,5 @@
 import { links, site } from "../content/site.js";
+import { identityGraph, pageMetadata, socialImage } from "../content/seo.js";
 
 export const escape = (value: string) => value.replace(/[&<>"']/g, (character) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ?? character
@@ -50,29 +51,39 @@ export type Page = {
 
 export function layout(page: Page) {
   const home = page.pathname === "/";
-  const title = home ? `${site.name} · AI & Biology` : `${page.title} · ${site.name}`;
-  const canonical = new URL(page.pathname, site.url).href;
-  const image = new URL("/assets/social.jpg", site.url).href;
-  const description = escape(page.description);
+  const metadata = pageMetadata(page);
+  const title = escape(metadata.title);
+  const canonical = escape(metadata.canonical);
+  const description = escape(metadata.description);
+  const image = escape(socialImage.url);
+  const imageAlt = escape(socialImage.alt);
+  const graph = page.noindex ? undefined : identityGraph(page.pathname, metadata.description);
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f5eb">
-  <title>${escape(title)}</title>
+  <title>${title}</title>
   <meta name="description" content="${description}">
-  ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${escape(canonical)}">`}
+  ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
   <meta property="og:type" content="${page.type ?? "website"}">
   <meta property="og:site_name" content="${escape(site.name)}">
-  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
-  <meta property="og:url" content="${escape(canonical)}">
-  <meta property="og:image" content="${escape(image)}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Julie Vaughn, with blue and gold filaments on a cream background">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${image}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="${socialImage.width}">
+  <meta property="og:image:height" content="${socialImage.height}">
+  <meta property="og:image:alt" content="${imageAlt}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${title}">
+  <meta name="twitter:description" content="${description}">
+  <meta name="twitter:image" content="${image}">
+  <meta name="twitter:image:alt" content="${imageAlt}">
+  ${graph ? `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>` : ""}
   <link rel="icon" type="image/vnd.microsoft.icon" sizes="16x16 32x32 48x48" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/jv-32.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/jv-mark.svg">

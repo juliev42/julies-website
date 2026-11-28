@@ -8,7 +8,8 @@ import {
 } from "../.build/components/pages.js";
 import { projects } from "../.build/content/projects.js";
 import { journalImageRoot, personalPhotos } from "../.build/content/elsewhere.js";
-import { site } from "../.build/content/site.js";
+import { absoluteUrl } from "../.build/content/seo.js";
+import { writingArchive } from "../.build/worker.js";
 
 const client = "dist/client";
 const server = "dist/server";
@@ -65,9 +66,13 @@ async function readNativeWriting() {
   }));
 }
 
-const posts = (await readNativeWriting()).sort((a, b) => b.date.localeCompare(a.date));
+const [native, archive] = await Promise.all([
+  readNativeWriting(),
+  writingArchive(new Request(absoluteUrl("/api/writing"))).then((response) => response.json()),
+]);
+const posts = native.sort((a, b) => b.date.localeCompare(a.date));
 const pages = [
-  homePage(), workPage(), ...projects.map(projectPage), writingPage(posts),
+  homePage(), workPage(), ...projects.map(projectPage), writingPage(posts, archive.posts),
   ...posts.map(nativePage), elsewherePage(), aboutPage(),
 ];
 
@@ -96,10 +101,10 @@ await writeFile(`${client}/404.html`, layout(notFound));
 
 await writeFile(`${client}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(({ pathname }) => `  <url><loc>${escape(new URL(pathname, site.url).href)}</loc></url>`).join("\n")}
+${pages.filter(({ noindex }) => !noindex).map(({ pathname }) => `  <url><loc>${escape(absoluteUrl(pathname))}</loc></url>`).join("\n")}
 </urlset>
 `);
-await writeFile(`${client}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${new URL("/sitemap.xml", site.url).href}\n`);
+await writeFile(`${client}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${absoluteUrl("/sitemap.xml")}\n`);
 
 // A Sites Worker can serve the build itself. Other Worker hosts can use their native ASSETS binding.
 const types = {
@@ -113,7 +118,7 @@ for (const file of await readdir(client, { recursive: true, withFileTypes: true 
   if (!file.isFile()) continue;
   const filename = `${file.parentPath}/${file.name}`;
   const resource = "/" + filename.slice(client.length + 1).split("/").map(encodeURIComponent).join("/");
-  const extension = extname(filename);
+  const extension = extname(filename).toLowerCase();
   const mime = types[extension] ?? "application/octet-stream";
   const isText = /^(?:text\/|application\/xml|image\/svg)/.test(mime);
   const buffer = await readFile(filename);

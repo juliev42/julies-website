@@ -32,9 +32,9 @@ const newsletter = "https://ahealthyfuture.substack.com";
 
 export const site = {
   name: "Julie Vaughn",
-  wordmark: "julie vaughn",
-  url: "https://juliev.xyz",
-  description: "Julie Vaughn works at the intersection of AI and biology, with interests in menstrual health, regenerative biology, and longevity.",
+  wordmark: "Julie Vaughn",
+  url: "https://www.juliev.xyz",
+  description: "Julie Vaughn is the founder of Vyona and an MIT-trained researcher working across AI for medicine, menstrual biology, tissue repair, and longevity.",
   workIntro: "Projects and research across AI, biology, and healthcare.",
   writingIntro: "Field notes on AI, biology, and what it takes to help people live healthier lives.",
   contactIntro: "I’m always glad to hear from people working at the intersection of health and AI.",
@@ -48,6 +48,12 @@ export const site = {
       after: ", where we use AI to model menstrual biology, an under-measured part of human health.",
     },
   },
+};
+
+export const longevityGlobal = {
+  role: "NYC Chapter Co-Director",
+  nycSince: 2025,
+  bostonYear: 2024,
 };
 
 export const external = {
