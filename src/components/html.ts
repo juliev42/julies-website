@@ -96,7 +96,10 @@ export function layout(page: Page) {
   </main>
   <footer class="site-footer wrap">
     <span class="eyebrow footer-label">Get in touch</span>
-    ${contacts()}
+    <div class="footer-details">
+      <p class="contact-invitation">${escape(site.contactIntro)}</p>
+      ${contacts()}
+    </div>
   </footer>
 </body>
 </html>

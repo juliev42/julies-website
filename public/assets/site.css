@@ -248,7 +248,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 .site-footer {
   display: flex;
-  align-items: center;
+  align-items: start;
   gap: clamp(1rem, 3vw, 2.4rem);
   padding-block: 1.85rem clamp(2.35rem, 6vw, 4.8rem);
   border-top: 1px solid var(--line);
@@ -260,8 +260,10 @@ img { display: block; max-width: 100%; height: auto; }
   border-right: 1px solid var(--line);
 }
 
+.footer-details { flex: 1; min-width: 0; }
+.contact-invitation { max-width: var(--measure); margin-bottom: .7rem; color: var(--secondary); }
 .contacts { display: flex; flex-wrap: wrap; gap: .35rem clamp(1rem, 2vw, 2.3rem); }
-.site-footer .contacts { flex: 1; justify-content: space-between; }
+.site-footer .contacts { justify-content: space-between; }
 .contacts a, .contact-text { display: inline-flex; align-items: center; gap: .5rem; padding-block: .24rem; font-size: .91rem; }
 .contacts .icon { width: 1.28rem; height: 1.28rem; }
 
@@ -318,7 +320,6 @@ figcaption { margin-top: .4rem; color: var(--secondary); font-size: .92rem; }
   .hero-copy { max-width: 49%; }
   .hero h1 { font-size: clamp(3.3rem, 7.8vw, 4.85rem); }
   .site-footer .contacts { justify-content: start; }
-  .site-footer { align-items: start; }
 }
 
 @media (max-width: 600px) {

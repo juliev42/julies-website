@@ -37,14 +37,15 @@ export const site = {
   description: "Julie Vaughn works at the intersection of AI and biology, with interests in menstrual health, regenerative biology, and longevity.",
   workIntro: "Projects and research across AI, biology, and healthcare.",
   writingIntro: "Field notes on AI, biology, and what it takes to help people live healthier lives.",
+  contactIntro: "I’m always glad to hear from people working at the intersection of health and AI.",
   hero: {
     titleLead: "Hi, I'm",
     titleEmphasis: "Julie.",
     intro: "What becomes possible for human health when intelligence is abundant?",
     current: {
-      before: "My background is in AI for medicine, from clinical NLP to longevity drug development. Now I'm exploring what increasingly capable AI could unlock in biology, starting with",
+      before: "My background is in AI for medicine, from clinical NLP to longevity drug development. Now I'm building",
       link: { label: "Vyona", href: "https://vyona.bio" },
-      after: ".",
+      after: ", where we use AI to model menstrual biology, an under-measured part of human health.",
     },
   },
 };
@@ -77,9 +78,9 @@ export const about: AboutContent = {
     "I believe the highest purpose of technology is to improve human health and happiness.",
     "Growing up, I saw in my own family both what medicine could make possible and how hard it could be to find answers and get the right care. Those experiences are a big part of why I want to improve healthcare for people whose needs are often overlooked.",
     "At MIT, I studied computer science and biomedical engineering and earned a B.S. and M.Eng. in EECS. I used natural language processing to study pain and opioid prescribing in electronic health records, and I explored how bias in the data can shape the medical AI tools we build from it.",
-    "Over time, I got more interested in what medicine can do before someone gets sick. At Loyal, I simulated clinical trials for canine longevity therapeutics and got to see what it takes to test whether an intervention improves health over time. For me, the point of longevity is having more years in good health to do the things we love with the people we love.",
+    "Over time, I got more interested in what medicine can do before someone gets sick. At Loyal, I simulated clinical trials for canine longevity therapeutics and got to see what it takes to test whether an intervention improves health over time. For me, the point of longevity is having more years in good health to do the things we love with the people we love. That same interest drew me to reproductive aging, and in 2023 I received an Emergent Ventures grant to investigate delaying menopause.",
     "Today I’m building Vyona, where we use AI to study neglected problems in women’s health, starting with menstrual biology and tissue repair. I’m also interested in what this research might teach us about regeneration and healthy aging.",
-    "I lead Longevity Global’s New York City chapter and co-organize the AI × Longevity Summit. I’m a member of Norn’s Longevity Nexus, where I learn from others working on aging and healthspan.",
+    "I co-direct Longevity Global’s New York City chapter and co-organize the AI × Longevity Summit. I’m a member of Norn’s Longevity Nexus, where I learn from others working on aging and healthspan.",
     "Outside work, I love writing, making music and singing with other people, dancing, hiking, and cooking for friends. A long dinner is one of my favorite ways to bring people together.",
   ],
   portrait: {

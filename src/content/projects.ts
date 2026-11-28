@@ -22,7 +22,7 @@ export const projects: Project[] = [
     title: "Vyona",
     role: "Founder & CEO",
     period: "2026–present",
-    summary: "Studying how the uterine lining repairs itself, starting with heavy menstrual bleeding and what menstrual samples can reveal about repair.",
+    summary: "Building computational models of endometrial biology, starting with heavy menstrual bleeding and how the uterine lining repairs itself.",
     sections: [
       {
         title: "Why study the endometrium?",
@@ -62,26 +62,34 @@ export const projects: Project[] = [
     title: "Loyal",
     role: "Data Scientist",
     period: "2021–2023",
-    summary: "Modeled secondary endpoints for a companion dog longevity trial and contributed to research on measuring canine healthspan.",
+    summary: "Worked on modeling for LOY-001 and LOY-002, including clinical trial simulations. LOY-001 was the first longevity drug candidate to meet the FDA’s reasonable expectation of effectiveness requirement. Contributed to canine healthspan research.",
     sections: [
       {
         title: "Measuring healthy years",
         paragraphs: [
-          "How do you tell whether a drug gives dogs more healthy years? A trial has to measure survival alongside how dogs feel and function as they age. I ran statistical simulations of secondary endpoints to help evaluate the design of Loyal’s companion dog longevity trial. I also contributed exploratory analyses to a study comparing measures of quality of life and frailty in dogs.",
+          "How do you tell whether a drug gives dogs more healthy years? A trial has to measure survival alongside how dogs feel and function as they age. I worked on modeling for both LOY-001 and LOY-002. For the LOY-002 trial, I ran statistical simulations of secondary endpoints to help evaluate the design. I also contributed exploratory analyses to a study comparing measures of quality of life and frailty in dogs.",
         ],
       },
       {
         title: "From design to evidence",
         paragraphs: [
-          "In March 2023, Loyal announced that the FDA concurred with its proposed study design. This meant the agency agreed with the plan for conducting and analyzing the trial. The study itself still needed to produce evidence of effectiveness.",
-          "In 2025, Loyal announced that LOY-002 met the FDA’s reasonable expectation of effectiveness (RXE) requirement. RXE is one requirement for conditional approval. Full approval requires substantial evidence of effectiveness, which the STAY study is designed to help provide.",
+          "In March 2023, Loyal announced that the FDA concurred with the proposed design for the LOY-002 study. This meant the agency agreed with the plan for conducting and analyzing the trial. The study itself still needed to produce evidence of effectiveness.",
+          "Later in 2023, LOY-001 became the first longevity drug candidate to meet the FDA’s reasonable expectation of effectiveness (RXE) requirement. LOY-002 reached the same milestone in 2025. RXE is one requirement for conditional approval. Full approval requires substantial evidence of effectiveness, which the STAY study is designed to help provide for LOY-002.",
+        ],
+      },
+      {
+        title: "X-Thousand Dogs",
+        paragraphs: [
+          "I was a project manager for X-Thousand Dogs and co-led the delivery of personalized epigenetics reports to participating dog owners. The reports explained each dog’s age estimate based on DNA methylation. I coordinated with design and engineering and brought in feedback from user testing to refine how we presented the results.",
         ],
       },
     ],
     links: [
       { label: "FDA protocol concurrence announcement", href: "https://loyal.com/posts/loyals-latest-milestone-the-first-longevity-clinical-study-design-supported-by-the-fda" },
+      { label: "LOY-001 product brief and RXE milestone", href: "https://loyal.com/downloads/Loyal-product-brief-for-vets-v6.pdf" },
       { label: "LOY-002 RXE announcement", href: "https://loyal.com/posts/loy-002-receives-rxe-from-the-fda" },
       { label: "The STAY study", href: "https://loyal.com/clinical-trials" },
+      { label: "Axios coverage of X-Thousand Dogs", href: "https://www.axios.com/2022/11/30/aging-humans-dog-lifespan-methylation" },
       { label: "FDA guide to conditional approval", href: "https://www.fda.gov/animal-veterinary/resources-you/conditional-approval-explained-resource-veterinarians" },
     ],
     publications: ["canine-healthspan"],
@@ -118,14 +126,14 @@ export const projects: Project[] = [
   {
     slug: "longevity-global",
     title: "Longevity Global",
-    role: "NYC Chapter Director",
-    period: "2023–present",
-    summary: "Builds community around healthy aging through the New York City chapter and the AI × Longevity Summit.",
+    role: "NYC Chapter Co-Director",
+    period: "2025–present",
+    summary: "Co-directed the Boston chapter in 2024. I now co-direct the New York City chapter and co-organize the AI × Longevity Summit.",
     sections: [
       {
         title: "From Boston to New York",
         paragraphs: [
-          "I first co-directed the Boston chapter and now lead the New York City chapter. We organize research talks and gatherings for people who approach aging from different angles, including researchers, clinicians, founders, and investors. These are places to compare what people are seeing in the lab, in clinics, and in the organizations trying to connect the two.",
+          "I co-directed the Boston chapter in 2024 and have co-directed the New York City chapter since 2025. We organize research talks and gatherings for people who approach aging from different angles, including researchers, clinicians, founders, and investors. These are places to compare what people are seeing in the lab, in clinics, and in the organizations trying to connect the two.",
         ],
       },
       {

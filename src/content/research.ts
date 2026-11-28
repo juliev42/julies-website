@@ -88,7 +88,7 @@ export const communities: ResearchItem[] = [
   },
   {
     title: "Longevity Global",
-    detail: "New York City chapter director and AI × Longevity Summit co-organizer. Previously co-directed the Boston chapter.",
+    detail: "New York City chapter co-director since 2025 and AI × Longevity Summit co-organizer. Co-directed the Boston chapter in 2024.",
     href: "/work/longevity-global",
   },
 ];
@@ -126,7 +126,7 @@ export const earlierProjects: ResearchItem[] = [
 
 export const awards: Omit<ResearchItem, "href">[] = [
   { title: "Machine Learning for Health Best Applied Paper", detail: "2025" },
-  { title: "Emergent Ventures Grantee", detail: "2023/2024" },
+  { title: "Emergent Ventures Grantee", detail: "2023" },
   { title: "MIT Priscilla King Gray Public Service Fellow", detail: "2021" },
   { title: "MIT Entrepreneurship and Maker Skills Integrator Winner", detail: "2017" },
   { title: "MIT Sandbox Innovation Fellow/Grantee", detail: "2017–2018" },
