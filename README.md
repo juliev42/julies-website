@@ -29,7 +29,7 @@ For Vercel, import this repository with the root directory set to the repository
 
 To add a project, append an entry with a unique slug, title, role, and summary to `projects`. Use `sections` for a narrative with custom headings and paragraphs, or the problem, contribution, and outcomes fields for a shorter entry. The build adds the project to the homepage, Work page, and sitemap. To add a publication, append an entry with a slug, title, citation detail, and link to `publications` in `research.ts`. Add the publication slug to a project's `publications` array to display it on that project page.
 
-The Writing page renders the Substack archive in its initial HTML when the feed is available at build time, then refreshes from `/api/writing`. The Worker refreshes the RSS snapshot after 30 minutes and can serve the last successful snapshot for up to seven days. The first featured essay appears on the homepage, all featured essays appear on the Writing page, and the archive skips duplicates.
+The Writing page renders the Substack archive in its initial HTML when the feed is available at build time, then refreshes from `/api/writing`. The Worker refreshes the RSS snapshot after 30 minutes and can serve the last successful snapshot for up to seven days. The first two featured essays appear on the homepage, all featured essays appear on the Writing page, and the archive skips duplicates.
 
 The simulation coefficients and grid dimensions are in [resilienceSimulation.ts](src/lib/resilienceSimulation.ts). Adjust strand count, curve shape, blue and gold colors, and maximum pixel ratio in [resilienceRenderer.ts](src/lib/resilienceRenderer.ts). Pointer strength and animation lifecycle are in [hero.ts](src/client/hero.ts).
 

@@ -72,7 +72,13 @@ export const links: Contact[] = [
   { label: "CV", href: external.cv, icon: "cv" },
 ];
 
-export const featuredEssays: [Essay, ...Essay[]] = [
+export const featuredEssays: Essay[] = [
+  {
+    title: "Work in the era of abundant intelligence",
+    href: newsletter + "/p/work-in-the-era-of-abundant-intelligence",
+    date: "2026-11-30",
+    summary: "On the experience of automating one's own profession.",
+  },
   {
     title: "What to build when intelligence is abundant",
     href: newsletter + "/p/what-to-build-when-intelligence-is",

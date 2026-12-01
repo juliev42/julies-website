@@ -54,7 +54,7 @@ export function homePage(): Page {
       </section>
       <section class="writing-feature ruled-section editorial-split" aria-labelledby="writing-heading">
         <h2 id="writing-heading"><a class="heading-link" href="/writing">Writing <span class="slash" aria-hidden="true">/</span><br> <em>Field notes</em></a></h2>
-        <div class="writing-selection">${featured(featuredEssays[0])}</div>
+        <div class="writing-selection">${featuredEssays.slice(0, 2).map(featured).join("")}</div>
       </section>
       <section class="elsewhere-feature ruled-section editorial-split" aria-labelledby="elsewhere-heading">
         <h2 id="elsewhere-heading"><a class="heading-link" href="/elsewhere">Elsewhere</a></h2>

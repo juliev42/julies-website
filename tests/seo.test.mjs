@@ -87,18 +87,20 @@ test("Longevity Global’s role and dates agree across public pages", async () =
   assert.match(project, /NYC Chapter Co-Director · 2025–present/);
 });
 
-test("The homepage highlights one essay and Writing features both without archive duplicates", async () => {
-  const latest = "https://ahealthyfuture.substack.com/p/what-to-build-when-intelligence-is";
-  const previous = "https://ahealthyfuture.substack.com/p/my-2025-ai-x-longevity-conferences";
+test("The homepage highlights two essays and Writing features all three without archive duplicates", async () => {
+  const work = "https://ahealthyfuture.substack.com/p/work-in-the-era-of-abundant-intelligence";
+  const building = "https://ahealthyfuture.substack.com/p/what-to-build-when-intelligence-is";
+  const conferences = "https://ahealthyfuture.substack.com/p/my-2025-ai-x-longevity-conferences";
   const featuredUrls = (html) => Array.from(html.matchAll(/data-writing-url="([^"]+)"/g), ([, url]) => url);
-  assert.deepEqual(featuredUrls(await readPage("/")), [latest]);
+  assert.deepEqual(featuredUrls(await readPage("/")), [work, building]);
   const page = layout(writingPage([], [
-    { title: "Duplicate latest essay", url: latest, excerpt: "Already featured." },
-    { title: "Duplicate previous essay", url: previous + "?utm_source=rss", excerpt: "Already featured." },
+    { title: "Duplicate work essay", url: work, excerpt: "Already featured." },
+    { title: "Duplicate building essay", url: building, excerpt: "Already featured." },
+    { title: "Duplicate conferences essay", url: conferences + "?utm_source=rss", excerpt: "Already featured." },
     { title: "An archive post", url: "https://ahealthyfuture.substack.com/p/test", excerpt: "An excerpt." },
   ]));
-  assert.deepEqual(featuredUrls(page), [latest, previous]);
+  assert.deepEqual(featuredUrls(page), [work, building, conferences]);
   assert.match(page, /id="substack-posts"[^>]*><li/);
   assert.match(page, /href="https:\/\/ahealthyfuture\.substack\.com\/p\/test">An archive post<\/a>/);
-  assert.doesNotMatch(page, /Duplicate (latest|previous) essay/);
+  assert.doesNotMatch(page, /Duplicate (work|building|conferences) essay/);
 });
