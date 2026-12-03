@@ -35,10 +35,6 @@ export const journal = {
       id: "on-stage",
       title: "On stage & in motion",
       intro: "I love dancing, singing, and a good jam session.",
-      link: {
-        title: "Gaia Music Collective",
-        href: "https://gaiamusiccollective.com/",
-      },
     },
     {
       collection: "trails",
@@ -50,7 +46,7 @@ export const journal = {
 } satisfies {
   intro: string;
   teaser: string;
-  chapters: { collection: Collection; id: string; title: string; intro: string; link?: PersonalLink }[];
+  chapters: { collection: Collection; id: string; title: string; intro: string }[];
 };
 
 export const personalPhotos: PersonalPhoto[] = [

@@ -199,10 +199,6 @@ function journalPhoto(photo: PersonalPhoto) {
   </figure>`;
 }
 
-function personalLink({ title, href }: { title: string; href: string }) {
-  return `<a href="${escape(href)}">${escape(title)}</a>`;
-}
-
 export function elsewherePage(draftPhotos?: ReadonlySet<string>): Page {
   const photos = personalPhotos.filter((photo) => photo.published || draftPhotos?.has(photo.src));
   const chapters = journal.chapters.map((chapter) => ({
@@ -221,12 +217,11 @@ export function elsewherePage(draftPhotos?: ReadonlySet<string>): Page {
         ${chapters.map(({ id, title }) => `<a class="eyebrow" href="#${escape(id)}">${escape(title)}</a>`).join("")}
         ${personalLinks.length ? '<a class="eyebrow" href="#personal-links">Things I like</a>' : ""}
       </nav>
-      ${chapters.map(({ id, collection, title, intro, link, photos }) => `
+      ${chapters.map(({ id, collection, title, intro, photos }) => `
         <section class="ruled-section journal-chapter journal-chapter--${collection}" id="${escape(id)}">
           <header class="journal-chapter-copy">
             <h2>${escape(title)}</h2>
             <p>${escape(intro)}</p>
-            ${link ? `<p>${personalLink(link)}</p>` : ""}
           </header>
           <div class="journal-photos">${photos.map(journalPhoto).join("")}</div>
         </section>`).join("")}

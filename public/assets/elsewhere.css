@@ -38,7 +38,6 @@
   color: var(--secondary);
   font-size: clamp(1.02rem, 1.6vw, 1.16rem);
 }
-.journal-chapter-copy a { color: var(--ink); }
 
 .journal-photos {
   grid-area: photos;
