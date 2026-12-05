@@ -16,6 +16,12 @@ export const ashgPosters = {
   phenotypeExtraction: ashgAbstracts + "#page=1976",
 };
 
+export const amiaPainPoster: ResearchItem = {
+  title: "Assessment of Natural Language Processing Methods to Predict Functional Pain Scores from Inpatient Clinical Notes",
+  detail: "AMIA Annual Symposium, 2022 · Collaborative poster presented by Agustina Saenz",
+  href: "https://juliev42.github.io/talks/#:~:text=Assessment%20of%20Natural%20Language",
+};
+
 export const publications: Publication[] = [
   {
     slug: "genoma",
@@ -65,11 +71,7 @@ export const presentations: ResearchItem[] = [
     detail: "American Society of Human Genetics Annual Meeting, 2025 · Poster presentation",
     href: ashgPosters.phenotypeExtraction,
   },
-  {
-    title: "Assessment of Natural Language Processing Methods to Predict Functional Pain Scores from Inpatient Clinical Notes",
-    detail: "AMIA Annual Symposium, 2022 · Collaborative poster presented by Agustina Saenz",
-    href: "https://juliev42.github.io/talks/#:~:text=Assessment%20of%20Natural%20Language",
-  },
+  amiaPainPoster,
   {
     title: "Deconstructing Bias in Medical AI",
     detail: "RE•WORK Healthcare in AI Summit, 2021",

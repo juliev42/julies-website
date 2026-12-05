@@ -1,5 +1,5 @@
 import { external, longevityGlobal, type ContentImage, type SiteLink } from "./site.js";
-import { ashgPosters } from "./research.js";
+import { amiaPainPoster, ashgPosters } from "./research.js";
 
 export interface Project {
   slug: string;
@@ -119,8 +119,11 @@ export const projects: Project[] = [
     summary: "Researched clinical NLP and fairness in medical AI, including an M.Eng. thesis on patient pain and opioid prescribing in electronic health records.",
     problem: "Reported pain and opioid prescribing vary across patients and settings. Clinical records offer a way to study those patterns and ask where disparities may arise.",
     contribution: "At CSAIL in 2020–2021, I studied self-reported pain and prescribing in hospital records in the Szolovits Lab. I also co-authored a workshop paper on dataset bias in diagnostic AI.",
-    outcomes: "I completed my B.S. in Electrical Engineering and Computer Science in 2020, with a minor in Biomedical Engineering, and my M.Eng. in 2021. MIT Libraries hosts the thesis.",
-    links: [{ label: "Academic website", href: external.academic }],
+    outcomes: "I completed my B.S. in Electrical Engineering and Computer Science in 2020, with a minor in Biomedical Engineering, and my M.Eng. in 2021. MIT Libraries hosts the thesis. I co-authored a follow-up poster on using NLP to predict functional pain scores from inpatient clinical notes. My collaborator Agustina Saenz presented it at the 2022 AMIA Annual Symposium.",
+    links: [
+      { label: "AMIA 2022 poster listing", href: amiaPainPoster.href },
+      { label: "Academic website", href: external.academic },
+    ],
     publications: ["clinical-pain", "dataset-bias"],
   },
   {
