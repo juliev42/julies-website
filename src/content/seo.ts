@@ -24,8 +24,8 @@ const titlesAndDescriptions: Record<string, Metadata | undefined> = {
     description: "A personal photo journal by Julie Vaughn with a Kamayan dinner, a performance at MIT Diwali Night, and photos from the trail.",
   },
   "/work/vyona": {
-    title: `Vyona & Menstrual Biology | ${site.name}`,
-    description: "Julie Vaughn founded Vyona to study how the uterine lining repairs itself. Explore its approach to menstrual biology and heavy menstrual bleeding.",
+    title: `Vyona & Uterine Biology | ${site.name}`,
+    description: "Julie Vaughn is building Vyona, an AI-native discovery platform for uterine biology that starts with longitudinal molecular data from menstrual effluent.",
   },
   "/work/loyal": {
     title: `Canine Longevity Research at Loyal | ${site.name}`,

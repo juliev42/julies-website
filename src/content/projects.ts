@@ -22,39 +22,45 @@ export const projects: Project[] = [
     title: "Vyona",
     role: "Founder & CEO",
     period: "2026–present",
-    summary: "Building computational models of endometrial biology, starting with heavy menstrual bleeding and how the uterine lining repairs itself.",
+    summary: "Building an AI-native discovery platform for uterine biology, starting with an overlooked source of human biological data: menstrual effluent.",
     sections: [
       {
-        title: "Why study the endometrium?",
+        title: "Why uterine biology?",
         paragraphs: [
-          "I founded Vyona around a question about the endometrium, the tissue that lines the uterus. During a period, its outer layer sheds and begins to repair even before shedding is finished. The lining then grows back, typically without leaving a scar. That makes it a useful place to study how a human tissue repairs and renews itself.",
-          "Our first clinical focus is heavy menstrual bleeding. It has several possible causes, and we’re interested in when differences in repair contribute to bleeding, how to measure those differences, and what they might tell us about treatment response.",
+          "The endometrium is one of the most remarkable tissues in the human body. It undergoes repeated cycles of growth, shedding and largely scarless repair throughout the reproductive years. Yet we still have a relatively limited understanding of its biology, particularly when these processes go awry.",
+          "Conditions like endometriosis, adenomyosis and heavy menstrual bleeding affect hundreds of millions of people collectively, but their underlying mechanisms remain incompletely understood, and many existing treatments manage symptoms rather than address their causes.",
+          "I became interested in whether recent advances in artificial intelligence could fundamentally change how we study this tissue and develop treatments for these conditions.",
         ],
       },
       {
-        title: "What we’re building",
+        title: "An overlooked source of biological data",
         paragraphs: [
-          "Menstrual effluent contains cells shed from the endometrium and molecular signals that can be measured across cycles. It offers an indirect view of what is happening in the lining that remains. A central question for us is which signals track with repair and how those signals vary between people and between cycles.",
-          "We’re building computational models that connect molecular measurements to tissue function and bleeding patterns, then comparing model predictions with biological observations. The goal is to develop patient-specific models, often called digital twins, that can predict how the endometrium changes over time and how it might respond to an intervention.",
+          "Every month, millions of people shed tissue containing potentially valuable information about their uterine biology. Most of it is discarded.",
+          "Menstrual effluent contains endometrial cells, immune cells and molecular signals that can be studied noninvasively and repeatedly. Unlike a conventional tissue biopsy, it offers the possibility of collecting longitudinal molecular data from the same person across cycles, disease progression and therapeutic interventions.",
+          "At Vyona, we're working toward building deeply characterized participant cohorts and generating datasets that connect these molecular signals to clinical phenotypes and treatment outcomes.",
         ],
       },
       {
-        title: "A tool for the clinic visit",
+        title: "Building an AI-native discovery platform",
         paragraphs: [
-          "Alongside the research, we’re building Vyona Cycle. The app puts cycle histories, symptoms, lab results, and medical records in one place so people can see patterns over time and bring a clearer history to an appointment.",
+          "As intelligence becomes increasingly abundant, I believe one of the most important bottlenecks in biological discovery will be access to high-quality, experimentally grounded data.",
+          "Our vision is to combine longitudinal human molecular data, computational models and patient-derived experimental systems to accelerate discovery in uterine biology.",
+          "We're particularly interested in developing AI systems that can generate biological hypotheses, identify potential therapeutic targets, design experiments and learn from their results. Over time, we hope to build a continuously improving discovery system grounded in human biology.",
+          "Our initial work focuses on establishing the experimental and computational foundations for this approach.",
         ],
       },
       {
         title: "The longer view",
         paragraphs: [
-          "I’m interested in whether a tissue that renews itself repeatedly can teach us something about preserving repair as we age. Applying what we learn to other tissues, or to healthy aging more broadly, would take separate evidence. For now, the work starts with understanding how the endometrium repairs itself and what changes when that process goes awry.",
+          "My broader interest is in how advances in AI can accelerate our understanding of human biology and ultimately extend healthy human lifespan.",
+          "I'm particularly fascinated by the endometrium as a naturally occurring system of repeated tissue injury, repair and regeneration. Understanding how this process succeeds, and why it sometimes fails, may eventually yield insights that extend beyond reproductive health.",
+          "I see Vyona as an opportunity to explore a bigger question: what becomes possible when increasingly capable AI systems are given access to previously inaccessible human biology?",
         ],
       },
     ],
     links: [
       { label: "Vyona.bio · Research and scientific approach", href: "https://vyona.bio/" },
-      { label: "Vyona Health · Vyona Cycle app", href: "https://www.vyonahealth.com/" },
-      { label: "Research background · Endometrial repair and heavy menstrual bleeding", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5780386/" },
+      { label: "Vyona Health · Participant-facing technology", href: "https://www.vyonahealth.com/" },
     ],
   },
   {

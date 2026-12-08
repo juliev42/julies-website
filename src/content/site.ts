@@ -34,7 +34,7 @@ export const site = {
   name: "Julie Vaughn",
   wordmark: "Julie Vaughn",
   url: "https://www.juliev.xyz",
-  description: "Julie Vaughn is the founder of Vyona and an MIT-trained researcher working across AI for medicine, menstrual biology, tissue repair, and longevity.",
+  description: "Julie Vaughn is the founder of Vyona, an AI-native discovery platform for uterine biology. Her work spans AI for medicine, tissue repair, and longevity.",
   workIntro: "Projects and research across AI, biology, and healthcare.",
   writingIntro: "Field notes on AI, biology, and what it takes to help people live healthier lives.",
   contactIntro: "I’m always glad to hear from people working at the intersection of health and AI.",
@@ -45,7 +45,7 @@ export const site = {
     current: {
       before: "My background is in AI for medicine, from clinical NLP to longevity drug development. Now I'm building",
       link: { label: "Vyona", href: "https://vyona.bio" },
-      after: ", where we use AI to model menstrual biology, an under-measured part of human health.",
+      after: ", an AI-native discovery platform for uterine biology that starts with menstrual effluent.",
     },
   },
 };
